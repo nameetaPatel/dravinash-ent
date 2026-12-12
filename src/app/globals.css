@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  ::selection {
+    background: #f47b36;
+    color: #fff;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6;
+  }
+  .section {
+    @apply py-16 sm:py-24;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-700 ring-1 ring-brand-100;
+  }
+  .h2 {
+    @apply text-3xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-4xl lg:text-[2.6rem];
+  }
+  .grad {
+    @apply bg-gradient-to-r from-brand-700 via-brand-500 to-brand-400 bg-clip-text text-transparent;
+  }
+  .grad-warm {
+    @apply bg-gradient-to-r from-accent-600 via-accent-500 to-plum-500 bg-clip-text text-transparent;
+  }
+  .lead {
+    @apply mx-auto max-w-2xl text-[15px] leading-relaxed text-slate-600;
+  }
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl px-5 py-3 text-sm font-bold transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-br from-accent-400 to-accent-600 text-white shadow-[0_12px_26px_-10px_rgba(226,98,28,.75)] hover:shadow-[0_18px_30px_-10px_rgba(226,98,28,.85)];
+  }
+  .btn-brand {
+    @apply btn bg-gradient-to-br from-brand-500 to-brand-800 text-white shadow-[0_12px_26px_-10px_rgba(7,82,90,.75)] hover:shadow-[0_18px_30px_-10px_rgba(7,82,90,.85)];
+  }
+  .btn-ghost {
+    @apply btn border border-slate-200 bg-white text-brand-700 hover:border-brand-300 hover:bg-brand-50;
+  }
+  .card {
+    @apply rounded-3xl border border-slate-100 bg-white shadow-[0_10px_40px_-18px_rgba(7,82,90,.22)];
+  }
+  .lift {
+    @apply transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgba(7,82,90,.35)];
+  }
+  /* animated shine sweep on primary buttons */
+  .btn-primary::after,
+  .btn-brand::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: translateX(-120%) skewX(-20deg);
+    animation: shine 3.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+/* ───────── Scroll reveal ───────── */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+.reveal-up { transform: translateY(32px); }
+.reveal-left { transform: translateX(-40px); }
+.reveal-right { transform: translateX(40px); }
+.reveal-zoom { transform: scale(0.92); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* ───────── Marquee ───────── */
+.marquee-track:hover { animation-play-state: paused; }
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* dotted background used behind hero & CTA */
+.dots {
+  background-image: radial-gradient(rgba(9, 103, 107, 0.14) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
